@@ -10,34 +10,25 @@ const buttons = {
 };
 
 function updateButtonLabels(active: EncodingTypes) {
-  for (const [type, btn] of Object.entries(buttons)) {
+  for (const [typeKey, btn] of Object.entries(buttons)) {
     if (!btn) continue;
-    console.log(type, active, btn);
 
-    let textContent = "";
+    const type = typeKey as EncodingTypes;
 
-    switch (active) {
-      case 'Base64':
-        textContent = active === type ? `${type} Decode` : `${type} Encode`;
-        break;
-      case 'ROT13':
-        textContent = active === type ? `${type} Decode` : `${type} Encode`;
-        break;
-      case 'Reverse':
-        textContent = active === type ? `Forwards` : `${type} Reverse`;
-        break;
-      case 'None':
-        textContent = `${type} Encode`;
-        break;
-    
-      default:
-        break;
+    let textContent: string;
+
+    if (type === "Reverse") {
+      // Special labeling for Reverse
+      textContent = active === type ? "Forwards" : "Reverse";
+    } else {
+      // Standard Encode/Decode for Base64 and ROT13
+      textContent = active === type ? `${type} Decode` : `${type} Encode`;
     }
-
 
     btn.textContent = textContent;
   }
 }
+
 
 for (const [type, btn] of Object.entries(buttons)) {
   btn?.addEventListener("click", () => {
